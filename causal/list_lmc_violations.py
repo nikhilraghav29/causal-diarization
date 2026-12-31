@@ -14,7 +14,7 @@ mod = importlib.import_module(f"dihard3_{SYSTEM}_dev_causal")
 
 # Same graph and data as in the causal script
 graph = getattr(mod, f"build_graph_{SYSTEM}")()   # the 10-node DAG
-df = mod.load_and_prepare_dev(mod.DATA_PATH)      # the 238 multi-speaker rows
+df = mod.load_and_prepare_dev(mod.DATA_PATH)      # the 233 recordings
 
 sub = graph.subgraph([n for n in graph.nodes if n != "Y"]).copy()
 df_sub = df[list(sub.nodes)].dropna()

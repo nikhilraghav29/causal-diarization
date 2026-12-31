@@ -299,8 +299,6 @@ def main():
         print(f"{r['estimand']:9s} {r['treatment']:9s} {r['outcome']:8s} "
               f"{r['ate']:>+10.5f}  {ci:>26s}{flag}")
     print("\n  * = 95% CI excludes zero (the effect is distinguishable from null).")
-    print("  Compare against oracle-VAD: tau1=+0.0015 [+0.00003,+0.0037], "
-          "tau5=-0.101 [-0.142,-0.049], tau4 n.s.")
 
 
 if __name__ == "__main__":

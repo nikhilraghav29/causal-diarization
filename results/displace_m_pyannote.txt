@@ -276,4 +276,3 @@ tau4      A_trn     E_fa       +0.00071        [+0.00022, +0.00099]  *
 tau5      A_sep     E_cf       -0.04187        [-0.11867, +0.04584]
 
   * = 95% CI excludes zero (the effect is distinguishable from null).
-  Compare against oracle-VAD: tau1=+0.0015 [+0.00003,+0.0037], tau5=-0.101 [-0.142,-0.049], tau4 n.s.

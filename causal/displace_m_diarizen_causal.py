@@ -55,7 +55,7 @@ def load_and_prepare(acoustic_path, scores_path):
 
     n_acoustic, n_scores, n_merged = len(acoustic), len(scores), len(df)
     print(f"Acoustic factors: {n_acoustic} recordings")
-    print(f"Pyannote-VAD scores: {n_scores} recordings")
+    print(f"DiariZen scores: {n_scores} recordings")
     print(f"Merged (inner join): {n_merged} recordings")
     if n_merged < min(n_acoustic, n_scores):
         dropped_acoustic = set(acoustic["file_id"]) - set(scores["file_id"])
@@ -287,7 +287,7 @@ def main():
         sensitivity(gml, df, (name, treatment, outcome))
 
     print("\n" + "=" * 78)
-    print("SUMMARY — trimmed graph, Pyannote VAD")
+    print("SUMMARY — trimmed graph, DiariZen")
     print("=" * 78)
     print(f"{'estimand':9s} {'treatment':9s} {'outcome':8s} {'ATE':>10s}  {'95% CI':>26s}")
     for r in results:
@@ -299,8 +299,6 @@ def main():
         print(f"{r['estimand']:9s} {r['treatment']:9s} {r['outcome']:8s} "
               f"{r['ate']:>+10.5f}  {ci:>26s}{flag}")
     print("\n  * = 95% CI excludes zero (the effect is distinguishable from null).")
-    print("  Compare against oracle-VAD: tau1=+0.0015 [+0.00003,+0.0037], "
-          "tau5=-0.101 [-0.142,-0.049], tau4 n.s.")
 
 
 if __name__ == "__main__":

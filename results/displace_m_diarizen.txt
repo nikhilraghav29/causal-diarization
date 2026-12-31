@@ -1,5 +1,5 @@
 Acoustic factors: 77 recordings
-Pyannote-VAD scores: 78 recordings
+DiariZen scores: 78 recordings
 Merged (inner join): 77 recordings
 Sanity check: max |E_ms+E_fa+E_cf - der_percent/100| * 100 = 0.0114 (should be ~0; large drift indicates a parsing or clipping issue)
 
@@ -268,7 +268,7 @@ New effect:(np.float64(-0.11617013774873285), np.float64(-0.060428114275448294))
   corner; the estimate degrades as hypothesised confounding strengthens.
 
 ==============================================================================
-SUMMARY — trimmed graph, Pyannote VAD
+SUMMARY — trimmed graph, DiariZen
 ==============================================================================
 estimand  treatment outcome         ATE                      95% CI
 tau1      A_ovl     E_ms       +0.00255        [+0.00049, +0.00432]  *
@@ -276,4 +276,3 @@ tau4      A_trn     E_fa       +0.00141        [-0.00010, +0.00235]
 tau5      A_sep     E_cf       -0.07642        [-0.13643, +0.04444]
 
   * = 95% CI excludes zero (the effect is distinguishable from null).
-  Compare against oracle-VAD: tau1=+0.0015 [+0.00003,+0.0037], tau5=-0.101 [-0.142,-0.049], tau4 n.s.
