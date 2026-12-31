@@ -1,0 +1,4 @@
+estimand,treatment,ame_Y,excl_zero_Y,ame_pi_ms,ame_pi_fa,ame_pi_cf,converged_dirichlet,interpretation
+tau1,A_ovl,0.18248327396645336,False,0.8055865660914788,-1.0474026967165466,0.24181613062506788,True,"redistributes error, total ~unchanged"
+tau2,A_snr,-0.009501005713774225,True,-0.0011828218705854025,0.0008614585699993594,0.000321363300586043,True,"decreases total error, composition ~unchanged"
+tau3,A_snr,-0.009501005713774225,True,-0.0011828218705854025,0.0008614585699993594,0.000321363300586043,True,"decreases total error, composition ~unchanged"

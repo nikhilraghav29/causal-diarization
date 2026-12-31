@@ -1,0 +1,4 @@
+Modular   all recordings  n=238  DER 27.98 +- 17.55  Miss 12.31 +- 10.55  FA 6.59 +- 7.61  Conf. 9.07 +- 7.13  Pooled 26.94
+Modular   with F_bal      n=233  DER 27.20 +- 16.71  Miss 11.71 +- 9.36  FA 6.59 +- 7.56  Conf. 8.90 +- 7.00  Pooled 26.54
+DiariZen  all recordings  n=238  DER 13.54 +- 14.85  Miss 6.30 +- 8.29  FA 4.12 +- 2.77  Conf. 3.12 +- 7.10  Pooled 13.01
+DiariZen  with F_bal      n=233  DER 12.83 +- 13.92  Miss 6.03 +- 8.09  FA 4.08 +- 2.75  Conf. 2.71 +- 6.23  Pooled 12.60

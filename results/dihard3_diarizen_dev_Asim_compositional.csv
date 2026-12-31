@@ -1,0 +1,4 @@
+estimand,treatment,ame_Y,excl_zero_Y,ame_pi_ms,ame_pi_fa,ame_pi_cf,converged_dirichlet,interpretation
+tau2,A_snr,-0.006025533569673714,True,-0.0035147454056961933,0.005725572332262417,-0.002210826926566224,False,"decreases total error, composition ~unchanged"
+tau3,A_snr,-0.006025533569673714,True,-0.0035147454056961933,0.005725572332262417,-0.002210826926566224,False,"decreases total error, composition ~unchanged"
+tau5,A_sim,0.1245042330018849,True,0.0645893277836608,-0.18821423136789203,0.12362490358423121,True,increases total error AND shifts composition

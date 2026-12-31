@@ -1,0 +1,77 @@
+Merged A_sep (balanced F-ratio) from dihard3_F_bal.csv.
+Full matrix loaded: 513 recordings (both splits, pre-filtering).
+Restricted to dev split: 254 recordings.
+  Kept 233 recordings with a balanced F-ratio (dropped 21 without one).
+  Confirmed: known corpus duplicate (DH_EVAL_0105) not present in dev split, as expected.
+  Confirmed: known VAD-failure outliers (['DH_EVAL_0086', 'DH_EVAL_0210']) not present in dev split, as expected.
+  E_fa: variance = 0.000758, 0 recordings clipped at boundary.
+  E_fa has genuine variance, as expected for an estimated-VAD system. tau3 is live for this analysis.
+
+Domains present in dev split: ['broadcast_interview', 'clinical', 'court', 'cts', 'maptask', 'meeting', 'restaurant', 'socio_field', 'socio_lab', 'webvideo']
+Per-domain counts:
+D
+broadcast_interview    12
+clinical               48
+court                  12
+cts                    61
+maptask                23
+meeting                14
+restaurant             12
+socio_field            12
+socio_lab              16
+webvideo               23
+Name: count, dtype: int64
+233 recordings, 9 nodes
+
+45 tests found
+
+X      Z      given Pa(X)                         p  violated
+E_fa   D      A_snr                          0.0000  YES
+E_fa   A_sep  A_snr                          0.0000  YES
+E_fa   E_ms   A_snr                          0.0001  YES
+E_fa   A_ovl  A_snr                          0.0001  YES
+A_ovl  A_snr  D                              0.0016  YES
+A_snr  A_ovl  D                              0.0016  YES
+E_ms   D      A_ovl,A_snr                    0.0026  YES
+A_ovl  E_cf   D                              0.0042  YES
+E_cf   D      A_rev,A_sep,A_snr,A_spk        0.0052  YES
+E_fa   A_spk  A_snr                          0.0068  YES
+A_ovl  A_spk  D                              0.0182  YES
+A_spk  A_ovl  D                              0.0182  YES
+E_fa   E_cf   A_snr                          0.0188  YES
+E_ms   A_spk  A_ovl,A_snr                    0.0267  YES
+E_fa   A_rev  A_snr                          0.0270  YES
+E_ms   A_sep  A_ovl,A_snr                    0.0363  YES
+A_spk  A_sep  D                              0.0501  
+A_sep  A_spk  D                              0.0501  
+E_cf   A_ovl  A_rev,A_sep,A_snr,A_spk        0.0654  
+A_spk  E_ms   D                              0.0719  
+A_snr  A_spk  D                              0.0928  
+A_spk  A_snr  D                              0.0928  
+A_rev  E_fa   D                              0.1031  
+E_ms   E_cf   A_ovl,A_snr                    0.1055  
+E_ms   E_fa   A_ovl,A_snr                    0.1152  
+A_sep  E_ms   D                              0.1506  
+A_spk  E_fa   D                              0.1809  
+A_ovl  E_fa   D                              0.1973  
+A_rev  E_ms   D                              0.2022  
+A_rev  A_spk  D                              0.2514  
+A_spk  A_rev  D                              0.2514  
+E_cf   E_fa   A_rev,A_sep,A_snr,A_spk        0.2607  
+A_ovl  A_sep  D                              0.2698  
+A_sep  A_ovl  D                              0.2698  
+E_ms   A_rev  A_ovl,A_snr                    0.2903  
+E_cf   E_ms   A_rev,A_sep,A_snr,A_spk        0.3619  
+A_sep  E_fa   D                              0.3880  
+A_snr  A_rev  D                              0.4259  
+A_rev  A_snr  D                              0.4259  
+A_snr  A_sep  D                              0.5084  
+A_sep  A_snr  D                              0.5084  
+A_ovl  A_rev  D                              0.5940  
+A_rev  A_ovl  D                              0.5940  
+A_rev  A_sep  D                              0.8058  
+A_sep  A_rev  D                              0.8058  
+
+Violated: 16 of 45
+
+Raw summary keys, in case the walk found nothing: [<FalsifyConst.VALIDATE_TPA: 12>, <FalsifyConst.VALIDATE_LMC: 11>, <FalsifyConst.MEC: 16>]

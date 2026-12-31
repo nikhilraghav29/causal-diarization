@@ -1,0 +1,279 @@
+Acoustic factors: 77 recordings
+Pyannote-VAD scores: 78 recordings
+Merged (inner join): 77 recordings
+Sanity check: max |E_ms+E_fa+E_cf - der_percent/100| * 100 = 0.0114 (should be ~0; large drift indicates a parsing or clipping issue)
+
+Final merged dataset: 77 files.
+KEEP_SNR_EDGES = False
+
+Trimmed graph edges:
+    A_ovl -> E_ms
+    E_ms -> Y
+    A_trn -> E_fa
+    E_fa -> Y
+    A_sep -> E_cf
+    E_cf -> Y
+
+==============================================================================
+FALSIFICATION — FULL graph (7-edge, for comparison)
+==============================================================================
++-------------------------------------------------------------------------------------------------------+
+|                                         Falsification Summary                                         |
++-------------------------------------------------------------------------------------------------------+
+| The given DAG is informative because 0 / 100 of the permutations lie in the Markov                    |
+| equivalence class of the given DAG (p-value: 0.00).                                                   |
+| The given DAG violates 11/58 LMCs and is better than 7.0% of the permuted DAGs (p-value: 0.93).       |
+| Based on the provided significance level (0.05) and because the DAG is informative,                   |
+| we reject the DAG.                                                                                    |
++-------------------------------------------------------------------------------------------------------+
+
+==============================================================================
+FALSIFICATION — TRIMMED graph (3-edge, oracle-VAD-accepted structure)
+==============================================================================
++-------------------------------------------------------------------------------------------------------+
+|                                         Falsification Summary                                         |
++-------------------------------------------------------------------------------------------------------+
+| The given DAG is not informative because 6 / 100 of the permutations lie in the Markov                |
+| equivalence class of the given DAG (p-value: 0.06).                                                   |
+| The given DAG violates 5/24 LMCs and is better than 30.0% of the permuted DAGs (p-value: 0.70).       |
+| Based on the provided significance level (0.05) and because the DAG is not informative,               |
+| we do not reject the DAG.                                                                             |
++-------------------------------------------------------------------------------------------------------+
+
+==============================================================================
+MECHANISM ADEQUACY — GCM fit + evaluation (trimmed graph)
+==============================================================================
+When using this auto assignment function, the given data is used to automatically assign a causal mechanism to each node. Note that causal mechanisms can also be customized and assigned manually.
+The following types of causal mechanisms are considered for the automatic selection:
+
+If root node:
+An empirical distribution, i.e., the distribution is represented by randomly sampling from the provided data. This provides a flexible and non-parametric way to model the marginal distribution and is valid for all types of data modalities.
+
+If non-root node and the data is continuous:
+Additive Noise Models (ANM) of the form X_i = f(PA_i) + N_i, where PA_i are the parents of X_i and the unobserved noise N_i is assumed to be independent of PA_i.To select the best model for f, different regression models are evaluated and the model with the smallest mean squared error is selected.Note that minimizing the mean squared error here is equivalent to selecting the best choice of an ANM.
+
+If non-root node and the data is discrete:
+Discrete Additive Noise Models have almost the same definition as non-discrete ANMs, but come with an additional constraint for f to only return discrete values.
+Note that 'discrete' here refers to numerical values with an order. If the data is categorical, consider representing them as strings to ensure proper model selection.
+
+If non-root node and the data is categorical:
+A functional causal model based on a classifier, i.e., X_i = f(PA_i, N_i).
+Here, N_i follows a uniform distribution on [0, 1] and is used to randomly sample a class (category) using the conditional probability distribution produced by a classification model. Here, different model classes are evaluated using the log loss metric and the best performing model class is selected.
+
+In total, 7 nodes were analyzed:
+
+--- Node: A_ovl
+Node A_ovl is a root node. Therefore, assigning 'Empirical Distribution' to the node representing the marginal distribution.
+
+--- Node: A_trn
+Node A_trn is a root node. Therefore, assigning 'Empirical Distribution' to the node representing the marginal distribution.
+
+--- Node: A_sep
+Node A_sep is a root node. Therefore, assigning 'Empirical Distribution' to the node representing the marginal distribution.
+
+--- Node: E_ms
+Node E_ms is a non-root node with continuous data. Assigning 'AdditiveNoiseModel using LinearRegression' to the node.
+This represents the causal relationship as E_ms := f(A_ovl) + N.
+For the model selection, the following models were evaluated on the mean squared error (MSE) metric:
+LinearRegression: 0.0007579532370076741
+HistGradientBoostingRegressor: 0.0008053441330171538
+Pipeline(steps=[('polynomialfeatures', PolynomialFeatures(include_bias=False)),
+                ('linearregression', LinearRegression)]): 0.0010800583095607113
+
+--- Node: E_fa
+Node E_fa is a non-root node with continuous data. Assigning 'AdditiveNoiseModel using Pipeline' to the node.
+This represents the causal relationship as E_fa := f(A_trn) + N.
+For the model selection, the following models were evaluated on the mean squared error (MSE) metric:
+Pipeline(steps=[('polynomialfeatures', PolynomialFeatures(include_bias=False)),
+                ('linearregression', LinearRegression)]): 0.0006584251131871064
+LinearRegression: 0.0006621489001470127
+HistGradientBoostingRegressor: 0.0007114373934111898
+
+--- Node: E_cf
+Node E_cf is a non-root node with continuous data. Assigning 'AdditiveNoiseModel using HistGradientBoostingRegressor' to the node.
+This represents the causal relationship as E_cf := f(A_sep) + N.
+For the model selection, the following models were evaluated on the mean squared error (MSE) metric:
+HistGradientBoostingRegressor: 0.002298608837120513
+LinearRegression: 0.002314753048656768
+Pipeline(steps=[('polynomialfeatures', PolynomialFeatures(include_bias=False)),
+                ('linearregression', LinearRegression)]): 0.0024241608002074895
+
+--- Node: Y
+Node Y is a non-root node with continuous data. Assigning 'AdditiveNoiseModel using LinearRegression' to the node.
+This represents the causal relationship as Y := f(E_cf,E_fa,E_ms) + N.
+For the model selection, the following models were evaluated on the mean squared error (MSE) metric:
+LinearRegression: 1.0467429247744628e-33
+Pipeline(steps=[('polynomialfeatures', PolynomialFeatures(include_bias=False)),
+                ('linearregression', LinearRegression)]): 1.3605571597961598e-32
+HistGradientBoostingRegressor: 0.0027223858442038803
+
+===Note===
+Note, based on the selected auto assignment quality, the set of evaluated models changes.
+For more insights toward the quality of the fitted graphical causal model, consider using the evaluate_causal_model function after fitting the causal mechanisms.
+Fitting causal models:   0%|          | 0/7 [00:00<?, ?it/s]Fitting causal mechanism of node A_ovl:   0%|          | 0/7 [00:00<?, ?it/s]Fitting causal mechanism of node E_ms:   0%|          | 0/7 [00:00<?, ?it/s] Fitting causal mechanism of node A_trn:   0%|          | 0/7 [00:00<?, ?it/s]Fitting causal mechanism of node E_fa:   0%|          | 0/7 [00:00<?, ?it/s] Fitting causal mechanism of node A_sep:   0%|          | 0/7 [00:00<?, ?it/s]Fitting causal mechanism of node E_cf:   0%|          | 0/7 [00:00<?, ?it/s] Fitting causal mechanism of node Y:   0%|          | 0/7 [00:00<?, ?it/s]   Fitting causal mechanism of node Y: 100%|██████████| 7/7 [00:00<00:00, 190.90it/s]
+
+------------------------------------------------------------------------------
+Model evaluation (CRPS per node, ANM assumption, KL, falsification)
+------------------------------------------------------------------------------
+Evaluating causal mechanisms...:   0%|          | 0/7 [00:00<?, ?it/s]Evaluating causal mechanisms...: 100%|██████████| 7/7 [00:00<00:00, 39945.75it/s]
+Test permutations of given graph:   0%|          | 0/50 [00:00<?, ?it/s]Test permutations of given graph:   4%|▍         | 2/50 [00:00<00:02, 17.15it/s]Test permutations of given graph:  14%|█▍        | 7/50 [00:00<00:01, 31.97it/s]Test permutations of given graph:  24%|██▍       | 12/50 [00:00<00:00, 38.23it/s]Test permutations of given graph:  36%|███▌      | 18/50 [00:00<00:00, 44.89it/s]Test permutations of given graph:  48%|████▊     | 24/50 [00:00<00:00, 48.30it/s]Test permutations of given graph:  58%|█████▊    | 29/50 [00:00<00:00, 47.90it/s]Test permutations of given graph:  72%|███████▏  | 36/50 [00:00<00:00, 53.37it/s]Test permutations of given graph:  84%|████████▍ | 42/50 [00:00<00:00, 54.20it/s]Test permutations of given graph:  98%|█████████▊| 49/50 [00:00<00:00, 57.38it/s]Test permutations of given graph: 100%|██████████| 50/50 [00:01<00:00, 49.35it/s]
+Evaluated the performance of the causal mechanisms and the invertibility assumption of the causal mechanisms and the overall average KL divergence between generated and observed distribution and the graph structure. The results are as follows:
+
+==== Evaluation of Causal Mechanisms ====
+The used evaluation metrics are:
+- KL divergence (only for root-nodes): Evaluates the divergence between the generated and the observed distribution.
+- Mean Squared Error (MSE): Evaluates the average squared differences between the observed values and the conditional expectation of the causal mechanisms.
+- Normalized MSE (NMSE): The MSE normalized by the standard deviation for better comparison.
+- R2 coefficient: Indicates how much variance is explained by the conditional expectations of the mechanisms. Note, however, that this can be misleading for nonlinear relationships.
+- F1 score (only for categorical non-root nodes): The harmonic mean of the precision and recall indicating the goodness of the underlying classifier model.
+- (normalized) Continuous Ranked Probability Score (CRPS): The CRPS generalizes the Mean Absolute Percentage Error to probabilistic predictions. This gives insights into the accuracy and calibration of the causal mechanisms.
+NOTE: Every metric focuses on different aspects and they might not consistently indicate a good or bad performance.
+We will mostly utilize the CRPS for comparing and interpreting the performance of the mechanisms, since this captures the most important properties for the causal model.
+
+--- Node A_ovl
+- The KL divergence between generated and observed distribution is 0.1446941286230903.
+The estimated KL divergence indicates an overall very good representation of the data distribution.
+
+--- Node A_trn
+- The KL divergence between generated and observed distribution is 0.326235990497379.
+The estimated KL divergence indicates an overall very good representation of the data distribution.
+
+--- Node A_sep
+- The KL divergence between generated and observed distribution is 0.15730168787170334.
+The estimated KL divergence indicates an overall very good representation of the data distribution.
+
+--- Node E_ms
+- The MSE is 0.0007426860036217173.
+- The NMSE is 0.9493650349692115.
+- The R2 coefficient is 0.09422986447486126.
+- The normalized CRPS is 0.5200265825486794.
+The estimated CRPS indicates only a fair model performance. Note, however, that a high CRPS could also result from a small signal to noise ratio.
+The mechanism is better or equally good than all 7 baseline mechanisms.
+
+--- Node E_fa
+- The MSE is 0.0006534217740050575.
+- The NMSE is 0.9975012764892132.
+- The R2 coefficient is 0.0015194273151827753.
+- The normalized CRPS is 0.5443020671869631.
+The estimated CRPS indicates only a fair model performance. Note, however, that a high CRPS could also result from a small signal to noise ratio.
+The mechanism is better or equally good than all 7 baseline mechanisms.
+
+--- Node E_cf
+- The MSE is 0.0023277337535202117.
+- The NMSE is 1.6335871163030276.
+- The R2 coefficient is -2.218876836571044.
+- The normalized CRPS is 0.8092143856583357.
+The estimated CRPS indicates a rather poor model performance. Note, however, that a high CRPS could also result from a very small signal to noise ratio.
+2 of 7 baseline mechanisms performed significantly better. The best baseline mechanism is: AdditiveNoiseModel using LassoCV with a CRPS of 0.6138665592170215. Accordingly, the current mechanism could be improved using a AdditiveNoiseModel using LassoCV instead. If you are using an auto assigment, consider a better assignment quality level such as AssignmentQuality.BETTER.
+
+--- Node Y
+- The MSE is 4.946430073834551e-34.
+- The NMSE is 5.852053307608466e-16.
+- The R2 coefficient is 1.0.
+- The normalized CRPS is 2.642025117201759e-16.
+The estimated CRPS indicates a very good model performance.
+The mechanism is better or equally good than all 7 baseline mechanisms.
+
+==== Evaluation of Invertible Functional Causal Model Assumption ====
+
+--- The model assumption for node E_ms is not rejected with a p-value of 1.0 (after potential adjustment) and a significance level of 0.05.
+This implies that the model assumption might be valid.
+
+--- The model assumption for node E_fa is not rejected with a p-value of 0.5671331210398316 (after potential adjustment) and a significance level of 0.05.
+This implies that the model assumption might be valid.
+
+--- The model assumption for node E_cf is rejected with a p-value of 0.00030519102172510415 (after potential adjustment) and a significance level of 0.05.
+This implies that the model assumption might not be valid. This is, the relationship cannot be represent with this type of mechanism or there is a hidden confounder between the node and its parents.
+
+--- The model assumption for node Y is not rejected with a p-value of 1.0 (after potential adjustment) and a significance level of 0.05.
+This implies that the model assumption might be valid.
+
+Note that these results are based on statistical independence tests, and the fact that the assumption was not rejected does not necessarily imply that it is correct. There is just no evidence against it.
+
+==== Evaluation of Generated Distribution ====
+The overall average KL divergence between the generated and observed distribution is 0.02399899640154058
+The estimated KL divergence indicates an overall very good representation of the data distribution.
+
+==== Evaluation of the Causal Graph Structure ====
++-------------------------------------------------------------------------------------------------------+
+|                                         Falsification Summary                                         |
++-------------------------------------------------------------------------------------------------------+
+| The given DAG is informative because 0 / 50 of the permutations lie in the Markov                     |
+| equivalence class of the given DAG (p-value: 0.00).                                                   |
+| The given DAG violates 5/27 LMCs and is better than 58.0% of the permuted DAGs (p-value: 0.42).       |
+| Based on the provided significance level (0.2) and because the DAG is informative,                    |
+| we reject the DAG.                                                                                    |
++-------------------------------------------------------------------------------------------------------+
+
+==== NOTE ====
+Always double check the made model assumptions with respect to the graph structure and choice of causal mechanisms.
+All these evaluations give some insight into the goodness of the causal model, but should not be overinterpreted, since some causal relationships can be intrinsically hard to model. Furthermore, many algorithms are fairly robust against misspecifications or poor performances of causal mechanisms.
+
+==============================================================================
+ESTIMATION — ATE with 95% bootstrap CI, then refutation
+==============================================================================
+
+------------------------------------------------------------------------------
+tau1:  A_ovl -> E_ms
+------------------------------------------------------------------------------
+  Adjustment set: empty (unconfounded)
+  ATE: +0.00255   95% CI: [+0.00049, +0.00432]  *excludes 0*
+  placebo new=+0.00011  (should be ~0)
+
+------------------------------------------------------------------------------
+tau4:  A_trn -> E_fa
+------------------------------------------------------------------------------
+  Adjustment set: empty (unconfounded)
+  ATE: +0.00141   95% CI: [-0.00010, +0.00235]
+  placebo new=+0.00003  (should be ~0)
+
+------------------------------------------------------------------------------
+tau5:  A_sep -> E_cf
+------------------------------------------------------------------------------
+  Adjustment set: empty (unconfounded)
+  ATE: -0.07642   95% CI: [-0.13643, +0.04444]
+  placebo new=-0.00281  (should be ~0)
+
+==============================================================================
+SENSITIVITY — tau1 (A_ovl -> E_ms) to hidden confounding
+==============================================================================
+Refute: Add an Unobserved Common Cause
+Estimated effect:0.0025518195137054014
+New effect:(np.float64(0.001647593569042538), np.float64(0.0026247579187963915))
+
+
+  Read as: the original estimate is the top-left (weakest confounding)
+  corner; the estimate degrades as hypothesised confounding strengthens.
+
+==============================================================================
+SENSITIVITY — tau4 (A_trn -> E_fa) to hidden confounding
+==============================================================================
+Refute: Add an Unobserved Common Cause
+Estimated effect:0.001414321520588513
+New effect:(np.float64(0.00035839270035683407), np.float64(0.0018390189967624345))
+
+
+  Read as: the original estimate is the top-left (weakest confounding)
+  corner; the estimate degrades as hypothesised confounding strengthens.
+
+==============================================================================
+SENSITIVITY — tau5 (A_sep -> E_cf) to hidden confounding
+==============================================================================
+Refute: Add an Unobserved Common Cause
+Estimated effect:-0.07642194153063374
+New effect:(np.float64(-0.11617013774873285), np.float64(-0.060428114275448294))
+
+
+  Read as: the original estimate is the top-left (weakest confounding)
+  corner; the estimate degrades as hypothesised confounding strengthens.
+
+==============================================================================
+SUMMARY — trimmed graph, Pyannote VAD
+==============================================================================
+estimand  treatment outcome         ATE                      95% CI
+tau1      A_ovl     E_ms       +0.00255        [+0.00049, +0.00432]  *
+tau4      A_trn     E_fa       +0.00141        [-0.00010, +0.00235]
+tau5      A_sep     E_cf       -0.07642        [-0.13643, +0.04444]
+
+  * = 95% CI excludes zero (the effect is distinguishable from null).
+  Compare against oracle-VAD: tau1=+0.0015 [+0.00003,+0.0037], tau5=-0.101 [-0.142,-0.049], tau4 n.s.

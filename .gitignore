@@ -1,0 +1,14 @@
+# data and model files: licences (LDC, DISPLACE) and size
+*.wav
+*.flac
+*.rttm
+*.ckpt
+*.bin
+*.pt
+*.npy
+# runtime output
+logs/
+__pycache__/
+*.log
+.env
+
